@@ -1,0 +1,7 @@
+{
+  "id": "06-js-lru-cache",
+  "image": "node:24-slim",
+  "test": "node --test 'test/**/*.test.js'",
+  "testDir": "test",
+  "prompt": "Implement the LRUCache class in src/lru.js as described in its comments."
+}

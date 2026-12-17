@@ -1,0 +1,7 @@
+{
+  "id": "03-js-format-date",
+  "image": "node:24-slim",
+  "test": "node --test 'test/**/*.test.js'",
+  "testDir": "test",
+  "prompt": "formatDateBR in src/date.js returns the wrong date (see test/date.test.js). Fix it so it always returns dd/mm/yyyy with zero padding."
+}

@@ -1,0 +1,7 @@
+{
+  "id": "05-ts-paginate",
+  "image": "node:24-slim",
+  "test": "node --test 'test/**/*.test.ts'",
+  "testDir": "test",
+  "prompt": "Users report that the first page skips items and the last page is missing from the page count. Fix src/paginate.ts without changing its signature."
+}

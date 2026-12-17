@@ -1,0 +1,7 @@
+{
+  "id": "07-ts-parse-brl",
+  "image": "node:24-slim",
+  "test": "node --test 'test/**/*.test.ts'",
+  "testDir": "test",
+  "prompt": "parseBRL in src/money.ts returns wrong values for amounts with thousands separators. Fix it; it must also handle negative values such as \"-R$ 10,00\"."
+}

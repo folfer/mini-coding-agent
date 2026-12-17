@@ -1,0 +1,7 @@
+{
+  "id": "04-ts-cpf",
+  "image": "node:24-slim",
+  "test": "node --test 'test/**/*.test.ts'",
+  "testDir": "test",
+  "prompt": "Implement isValidCpf in src/cpf.ts: Brazilian CPF validation with the two mod-11 check digits, as described in the doc comment."
+}

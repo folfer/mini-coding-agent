@@ -1,0 +1,7 @@
+{
+  "id": "10-py-word-freq",
+  "image": "python:3.13-slim",
+  "test": "python -m unittest discover -s tests -t . -q",
+  "testDir": "tests",
+  "prompt": "Implement top_words in words.py following its docstring."
+}

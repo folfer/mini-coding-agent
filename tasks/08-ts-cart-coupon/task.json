@@ -1,0 +1,7 @@
+{
+  "id": "08-ts-cart-coupon",
+  "image": "node:24-slim",
+  "test": "node --test 'test/**/*.test.ts'",
+  "testDir": "test",
+  "prompt": "The cart total is wrong when a coupon is applied (see test/cart.test.ts). Find and fix the bug."
+}

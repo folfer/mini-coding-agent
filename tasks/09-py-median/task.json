@@ -1,0 +1,7 @@
+{
+  "id": "09-py-median",
+  "image": "python:3.13-slim",
+  "test": "python -m unittest discover -s tests -t . -q",
+  "testDir": "tests",
+  "prompt": "median() in stats.py gives wrong answers. Fix it: it must handle unsorted input and even-length lists (mean of the two middle values), raise ValueError for an empty list, and not modify the input list."
+}

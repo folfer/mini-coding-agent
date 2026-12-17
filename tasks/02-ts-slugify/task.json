@@ -1,0 +1,7 @@
+{
+  "id": "02-ts-slugify",
+  "image": "node:24-slim",
+  "test": "node --test 'test/**/*.test.ts'",
+  "testDir": "test",
+  "prompt": "Implement slugify in src/slugify.ts following its doc comment. Any run of characters that are not ASCII letters or digits becomes a single dash, and there are no dashes at either end."
+}

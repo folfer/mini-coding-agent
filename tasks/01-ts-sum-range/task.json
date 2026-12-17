@@ -1,0 +1,7 @@
+{
+  "id": "01-ts-sum-range",
+  "image": "node:24-slim",
+  "test": "node --test 'test/**/*.test.ts'",
+  "testDir": "test",
+  "prompt": "The test in test/range.test.ts fails. Fix the bug in src/range.ts: sumRange must include both ends and also work when `from` is greater than `to`."
+}
