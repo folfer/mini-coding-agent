@@ -8,8 +8,10 @@ export type BenchResult = {
   suspendRetries: number;
   /** The agent changed files in the visible test directory (they are restored before scoring anyway). */
   editedTests: boolean;
-  /** The last run_command came after the last write_file: the agent checked its final edit. */
+  /** The agent edited something and ran a command after its last edit: it checked its final change. */
   verifiedLastEdit: boolean;
+  /** Tool names in call order, for failure analysis. */
+  tools: string[];
 } & Pick<AgentReport, 'stopReason' | 'steps' | 'costUsd' | 'wallMs' | 'inputTokens' | 'outputTokens' | 'error'> & {
     toolCalls: number;
     toolErrors: number;
@@ -31,7 +33,8 @@ export function toResult(
     testOutputTail: test.output.slice(-600),
     suspendRetries,
     editedTests,
-    verifiedLastEdit: tools.lastIndexOf('run_command') > tools.lastIndexOf('write_file'),
+    verifiedLastEdit: tools.includes('write_file') && tools.lastIndexOf('run_command') > tools.lastIndexOf('write_file'),
+    tools,
     stopReason: report.stopReason,
     error: report.error,
     steps: report.steps,

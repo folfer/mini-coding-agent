@@ -108,4 +108,12 @@ describe('benchmark scoring', () => {
     expect(s).toMatchObject({ tasks: 2, passed: 1, passRate: 0.5, avgSteps: 13, totalCostUsd: 0.004, toolErrorRate: 0.5 });
     expect(s.stopReasons).toEqual({ done: 1, 'max-steps': 1 });
   });
+
+  it('counts a run as verified only if a command ran after its last edit', () => {
+    const verified = (...tools: string[]) =>
+      toResult('a', { ...report, toolCalls: tools.map((tool) => ({ tool, ok: true })) }, { exitCode: 0, output: '' }).verifiedLastEdit;
+    expect(verified('write_file', 'run_command')).toBe(true);
+    expect(verified('run_command', 'write_file')).toBe(false);
+    expect(verified('read_file', 'run_command')).toBe(false); // no edit at all
+  });
 });
